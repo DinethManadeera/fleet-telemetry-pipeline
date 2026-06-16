@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Fleet Control Dashboard</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { display: flex; flex-direction: column; height: 100vh; background: #f3f4f6; overflow: hidden; }
+        header { background: #111827; color: white; padding: 15px 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+        .app-container { display: flex; flex: 1; height: calc(100vh - 60px); position: relative; }
+        .sidebar { width: 360px; background: white; border-right: 1px solid #e5e7eb; display: flex; flex-direction: column; z-index: 10; }
+        #map { flex: 1; height: 100%; background: #cbd5e1; }
+        .panel { padding: 20px; border-bottom: 1px solid #f3f4f6; }
+        .panel h3 { margin-bottom: 12px; color: #374151; font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em; }
+        .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .stat-card { background: #f9fafb; padding: 12px; border-radius: 8px; border: 1px solid #f3f4f6; }
+        .stat-card div { font-size: 11px; color: #6b7280; font-weight: 600; }
+        .stat-card span { font-size: 18px; font-weight: bold; color: #111827; }
+        .alerts-holder { flex: 1; overflow-y: auto; padding: 20px; background: #fffabs; background: linear-gradient(to bottom, #ffffff, #fbfbfb); }
+        .alert-row { padding: 10px; border-radius: 6px; background: #fef2f2; border-left: 4px solid #ef4444; margin-bottom: 8px; font-size: 12px; animation: slideIn 0.2s ease-out; }
+        .alert-row strong { color: #991b1b; }
+        .alert-row span { color: #7f1d1d; display: block; margin-top: 2px; }
+        .custom-lorry-marker { background: transparent !important; border: none !important; }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h2>🚛 Fleet Tactical Command Center</h2>
+        <div style="font-size: 12px; background: #065f46; color: #a7f3d0; padding: 4px 10px; border-radius: 12px; font-weight: bold;" id="conn-state">Connecting Pipeline...</div>
+    </header>
+
+    <div class="app-container">
+        <div class="sidebar">
+            <div class="panel">
+                <h3>Analytics Telemetry Layer</h3>
+                <div class="stats-grid">
+                    <div class="stat-card"><div>Total Assets</div><span id="stat-total">0</span></div>
+                    <div class="stat-card"><div>Avg Speed</div><span id="stat-avg">0 km/h</span></div>
+                    <div class="stat-card" style="border-left: 3px solid #eab308;"><div>On Going</div><span id="stat-moving" style="color:#eab308;">0</span></div>
+                    <div class="stat-card" style="border-left: 3px solid #ef4444;"><div>Stopped</div><span id="stat-stopped" style="color:#ef4444;">0</span></div>
+                </div>
+            </div>
+            <div class="alerts-holder">
+                <h3>Real-Time Security Alerts</h3>
+                <div id="alerts-container">
+                    <p style="font-size:12px; color:#9ca3af;">Listening for incident thresholds...</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="map"></div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+#map {
+    flex: 1;
+    height: 100%;
+    min-height: 500px; /* Force Leaflet to render even if the flex container squishes */
+    background: #e5e7eb; /* Gives you a visible visual boundary while loading */
+}
